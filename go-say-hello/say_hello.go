@@ -1,5 +1,5 @@
 package gosayhello
 
 func SayHello() string {
-	return "helo"
+	return "helo world"
 } 
