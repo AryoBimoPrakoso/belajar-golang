@@ -9,6 +9,58 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func BenchmarkTable(b *testing.B){
+	benchmarks := []struct{
+		name string
+		request string
+	}{
+		{
+			name: "aryo",
+			request: "aryo",
+		},
+		{
+			name: "bimo cihuy cihuy cihuy",
+			request: "bimo cihuy cihuy cihuy",
+		},
+		{
+			name: "aurel urel rel urel",
+			request: "aurel urel rel urel",
+		},
+	}
+
+	for _, benchmark := range benchmarks {
+		b.Run(benchmark.name, func(b *testing.B) {
+			for i := 0; i < b.N; i++ {
+				helloWorld(benchmark.request)
+			} 
+		})
+	}
+}
+
+
+func BenchmarkSub(b *testing.B) {
+	b.Run("aryo", func(b *testing.B) {
+		for b.Loop() {
+			helloWorld("aryo")
+		}
+	})
+	b.Run("bimo", func(b *testing.B) {
+		for b.Loop() {
+			helloWorld("bimo")
+		}
+	})
+}
+
+func BenchmarkHelloWorldAryo(b *testing.B) {
+	for b.Loop() {
+		helloWorld("aryo")
+	}
+}
+func BenchmarkHelloWorldBimo(b *testing.B) {
+	for b.Loop() {
+		helloWorld("aryo")
+	}
+}
 
 func TestTableHelloWorld(t *testing.T) {
 	tests := []struct {
